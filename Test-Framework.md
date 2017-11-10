@@ -9,7 +9,7 @@ Next install and run the RC Test LDAP Docker image. This image is hosted on the 
 docker run -d -p 10389:389 --name="ldap-server" researchcomputing/rc-test-ldap
 ```
 
-Finally install PhantomJS via NPM. Functional tests use the Selenium PhantomJS driver to programmatically interact with rendered web content.
+Finally install PhantomJS via NPM. Functional tests use the Selenium PhantomJS driver to programmatically interact with rendered web content. The functional test classes will manage the PhantomJS browser lifecycle.
 ```
 npm install -g phantomjs
 ```
