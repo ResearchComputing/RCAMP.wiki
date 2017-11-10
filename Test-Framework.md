@@ -14,6 +14,8 @@ Finally install PhantomJS via NPM. Functional tests use the Selenium PhantomJS d
 npm install -g phantomjs
 ```
 
+The `dev_settings.py` file provides a set of reasonable defaults for testing and your dev environment. 
+
 # Running Tests
 Make sure the [researchcomputing/rc-test-ldap](https://hub.docker.com/r/researchcomputing/rc-test-ldap/) Docker image is running, and then run the test suite:
 ```
