@@ -1,25 +1,12 @@
-# Installation
-Start by installing the python dependencies for the test framework. These dependencies include the Selenium Python bindings which are utilized in functional tests.
-```
-pip install --upgrade -r dev-requirements.txt
-```
-
-Next install and run the RC Test LDAP Docker image. This image is hosted on the RC DockerHub registry, and is a structural mirror of production LDAP. All integration and functional test classes will check the environment for this image before executing tests, to avoid unintended consequences.
-```
-docker run -d -p 10389:389 --name="ldap-server" researchcomputing/rc-test-ldap
-```
-
-Finally install PhantomJS via NPM. Functional tests use the Selenium PhantomJS driver to programmatically interact with rendered web content. The functional test classes will manage the PhantomJS browser lifecycle.
-```
-npm install -g phantomjs
-```
-
-The `dev_settings.py` file provides a set of reasonable defaults for testing and your dev environment. 
-
 # Running Tests
-Make sure the [researchcomputing/rc-test-ldap](https://hub.docker.com/r/researchcomputing/rc-test-ldap/) Docker image is running, and then run the test suite:
+Make sure the the `test-backends` Compose layer is up is running, and then run the test suite:
 ```
-python manage.py test
+docker-compose \
+  -f docker-compose.yml \
+  -f docker-compose.test-backends.yml \
+  -f docker-compose.dev.yml \
+  run --rm --service-ports rcamp-uwsgi \
+  bash -c 'python manage.py test'
 ```
 
 # Writing Tests
