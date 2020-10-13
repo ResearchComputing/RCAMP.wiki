@@ -1,14 +1,3 @@
-# Running Tests
-Make sure the the `test-backends` Compose layer is up is running, and then run the test suite:
-```
-docker-compose \
-  -f docker-compose.yml \
-  -f docker-compose.test-backends.yml \
-  -f docker-compose.dev.yml \
-  run --rm --service-ports rcamp-uwsgi \
-  bash -c 'python manage.py test'
-```
-
 # Writing Tests
 All RCAMP test cases should be subclasses of one of the _Safe Test Classes_ listed below. These safe classes perform host checks prior to execution to ensure tests are not being run against prod resources. Each class has inline documentation, and will only be introduced here.
 * `SafeTestCase` [source](https://github.com/ResearchComputing/RCAMP/blob/issues/171/rcamp/lib/test/utils.py#L46) - This test case is intended for unit-style tests that have no dependencies outside of the Django test framework.
